@@ -13,6 +13,16 @@ id_token.exp # => expires_at (Unix Timestamp)
 id_token.at_hash # => hash value of access_token which is issued together with the id_token
 ```
 
+## ID Token Decoding
+
+When getting ID Token via `AppleID::Client#access_token!`, received id_token is automatically decoded.
+
+However, if you manually decode id_token, use this method.
+
+```ruby
+AppleID::IdToken.decode 'eyJ..'
+```
+
 ## ID Token Verification
 
 ### When obtained via back-channel TLS communication
