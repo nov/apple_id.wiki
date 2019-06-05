@@ -1,6 +1,10 @@
 # AppleID::Client
 
-You
+Use this class to obtain Access Token & ID Token.
+
+You need to register OAuth Client at Apple Developer Site. For more details, read this official document.
+
+* [Getting Started - Sign in with Apple - Apple Developer](https://developer.apple.com/sign-in-with-apple/get-started/)
 
 ## Initialize
 
@@ -78,6 +82,8 @@ client.refresh_token = "<existing-refresh-token>"
 token_response = client.access_token!
 token_response # => AppleID::AccessToken
 token_response.access_token # => String
+
+# NOTE: Apple issues no refresh_token nor id_token when refreshing access token
 token_response.refresh_token # => nil
 token_response.id_token # => nil
 ```
