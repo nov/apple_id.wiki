@@ -1,0 +1,69 @@
+# AppleID::Client
+
+## Initialize
+
+```ruby
+private_key_pem = <<-PEM
+-----BEGIN PRIVATE KEY-----
+  :
+-----END PRIVATE KEY-----
+PEM
+
+client = Rack::OAuth2::Client.new(
+  identifier:   YOUR_CLIENT_ID,
+  team_id:      YOUR_TEAM_ID,
+  key_id:       YOUR_KEY_ID,
+  redirect_uri: YOUR_REDIRECT_URI,
+  private_key:  OpenSSL::PKey::EC.new(private_key_pem)
+)
+```
+
+## Authorization Request
+
+```ruby
+session[:state] = SecureRandom.hex(16)
+authorization_uri = client.authorization_uri(
+  state: session[:state],
+  scope: [:email, :name]
+)
+redirect_to authorization_uri
+```
+
+## Authorization Response
+
+### CSRF Protection
+
+Confirm `params[:state]` is the same value with `session[:state]` which you generated at sending Authorization Request.
+If those are different, it's CSRF attack.
+
+```ruby
+unless params[:state] == session[:state]
+  raise 'CSRF Attack Detected'
+end
+```
+
+### Exchange Authorization Code with Access Token & ID Token
+
+Once you get `params[:code]`, you can exchange it with OAuth Access Token & ID Token.
+
+```ruby
+if params[:code].present?
+  client.authorization_code = params[:code]
+  token_response = client.access_token!
+  token_response # => AppleID::AccessToken
+  token_response.access_token # => String
+  token_response.id_token # => AppleID::IdToken
+end
+```
+
+See [AppleID::AccessToken](AccessToken) and [AppleID::IdToken](IdToken) for details.
+
+### OAuth Error Handling
+
+User rejected to sign-in, or some other reason.
+
+```ruby
+if params[:error]
+  raise "OAuth Error: #{params[:error]} #{params[:error_description]}"
+end
+```
