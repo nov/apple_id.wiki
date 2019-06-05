@@ -1,0 +1,43 @@
+# AppleID::IdToken
+
+## ID Token Claims
+
+```ruby
+id_token = token_response.id_token
+
+id_token.iss # => "https://appleid.apple.com"
+id_token.aud # => Your Client ID
+id_token.sub # => Apple User Identifier (a.k.a. Subject Identifier)
+id_token.iat # => issued_at (Unix Timestamp)
+id_token.exp # => expires_at (Unix Timestamp)
+id_token.at_hash # => hash value of access_token which is issued together with the id_token
+```
+
+## ID Token Verification
+
+### When obtained via back-channel TLS communication
+
+In this case, you don't have to verify id_token signature nor ac_hash.
+
+```ruby
+id_token.verify!(
+  client,
+  verify_signature: false
+)
+```
+
+Moreover, you can just skip all verification step.
+
+However, if you do full verification, do as below.
+
+```ruby
+id_token.verify!(
+  client,
+  access_token: token_response.access_token, # NOTE: Check at_hash
+  # verify_signature: true # NOTE: this is the default
+)
+```
+
+### Otherwise
+
+Probably you don't need this gem, or you need to get id_token via back-channel TLS communication
