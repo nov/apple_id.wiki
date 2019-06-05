@@ -11,6 +11,8 @@ id_token.sub # => Apple User Identifier (a.k.a. Subject Identifier)
 id_token.iat # => issued_at (Unix Timestamp)
 id_token.exp # => expires_at (Unix Timestamp)
 id_token.at_hash # => hash value of access_token which is issued together with the id_token
+
+id_token.original_jwt # => JSON::JWS (in case of you need direct JWT access)
 ```
 
 ## ID Token Decoding
