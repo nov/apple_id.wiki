@@ -2,9 +2,24 @@
 
 Use this class to obtain Access Token & ID Token.
 
-You need to register OAuth Client at Apple Developer Site. For more details, read this official document.
+You need to register OAuth Client at Apple Developer Site.
+
+Basically, you need
+
+* Register an App ID with "Sign in with Apple" capability
+* Register a Service ID with Primary App ID set as the above App ID
+* Verify your `REDIRECT_URI` domain by uploading `/.well-known/apple-developer-domain-association.txt` to your server
+* Register a Key for the Primary App ID
+
+During registration, you can get
+
+* `CLIENT_ID` a.k.a. "Service ID"
+* `KEY_ID` which is displayed at the key details page
+
+For more details, read this official document.
 
 * [Getting Started - Sign in with Apple - Apple Developer](https://developer.apple.com/sign-in-with-apple/get-started/)
+
 
 ## Initialize
 
@@ -16,10 +31,10 @@ private_key_pem = <<-PEM
 PEM
 
 client = Rack::OAuth2::Client.new(
-  identifier:   YOUR_CLIENT_ID,
-  team_id:      YOUR_TEAM_ID,
-  key_id:       YOUR_KEY_ID,
-  redirect_uri: YOUR_REDIRECT_URI,
+  identifier:   CLIENT_ID,
+  team_id:      TEAM_ID,
+  key_id:       KEY_ID,
+  redirect_uri: REDIRECT_URI,
   private_key:  OpenSSL::PKey::EC.new(private_key_pem)
 )
 ```
