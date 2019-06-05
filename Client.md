@@ -2,6 +2,8 @@
 
 Use this class to obtain Access Token & ID Token.
 
+## Registration
+
 You need to register OAuth Client at Apple Developer Site.
 
 Basically, you need
@@ -20,8 +22,7 @@ For more details, read this official document.
 
 * [Getting Started - Sign in with Apple - Apple Developer](https://developer.apple.com/sign-in-with-apple/get-started/)
 
-
-## Initialize
+## Initialize Client Instance
 
 ```ruby
 private_key_pem = <<-PEM
@@ -39,7 +40,7 @@ client = Rack::OAuth2::Client.new(
 )
 ```
 
-## Authorization Request
+## Send Authorization Request
 
 ```ruby
 session[:state] = SecureRandom.hex(16)
@@ -50,7 +51,7 @@ authorization_uri = client.authorization_uri(
 redirect_to authorization_uri
 ```
 
-## Authorization Response
+## Receive Authorization Response
 
 ### CSRF Protection
 
