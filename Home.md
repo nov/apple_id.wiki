@@ -24,3 +24,7 @@ In Rails, you'll need to set `AppleID.logger = Rails.logger`.
 AppleID.debug!
 AppleID.logger = Rails.logger
 ```
+
+## Obtain Access Token & ID Token
+
+See [AppleID::Client](Client).

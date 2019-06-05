@@ -1,5 +1,7 @@
 # AppleID::Client
 
+You
+
 ## Initialize
 
 ```ruby
@@ -52,6 +54,7 @@ if params[:code].present?
   token_response = client.access_token!
   token_response # => AppleID::AccessToken
   token_response.access_token # => String
+  token_response.refresh_token # => String
   token_response.id_token # => AppleID::IdToken
 end
 ```
@@ -66,4 +69,15 @@ User rejected to sign-in, or some other reason.
 if params[:error]
   raise "OAuth Error: #{params[:error]} #{params[:error_description]}"
 end
+```
+
+## Obtain new Access Token using existing Refresh Token
+
+```ruby
+client.refresh_token = "<existing-refresh-token>"
+token_response = client.access_token!
+token_response # => AppleID::AccessToken
+token_response.access_token # => String
+token_response.refresh_token # => nil
+token_response.id_token # => nil
 ```
