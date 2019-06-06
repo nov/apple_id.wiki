@@ -33,7 +33,7 @@ In this case, you don't have to verify id_token signature nor ac_hash.
 
 ```ruby
 id_token.verify!(
-  client,
+  client: client,
   verify_signature: false
 )
 ```
@@ -44,7 +44,7 @@ However, if you do full verification, do as below.
 
 ```ruby
 id_token.verify!(
-  client,
+  client: client,
   access_token: token_response.access_token, # NOTE: Check at_hash
   # verify_signature: true # NOTE: this is the default
 )
