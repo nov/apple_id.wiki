@@ -50,6 +50,8 @@ id_token.verify!(
 )
 ```
 
+NOTE: [JWKS caching feature](Home#caching) will reduce unnecessary JWKS fetch requests for signature verification.
+
 ### Otherwise
 
 Probably you don't need this gem, or you need to get id_token via back-channel TLS communication
