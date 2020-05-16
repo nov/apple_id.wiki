@@ -44,8 +44,10 @@ client = Rack::OAuth2::Client.new(
 
 ```ruby
 session[:state] = SecureRandom.hex(16)
+session[:nonce] = SecureRandom.hex(16)
 authorization_uri = client.authorization_uri(
   state: session[:state],
+  nonce: session[:nonce],
   scope: [:email, :name]
 )
 redirect_to authorization_uri
