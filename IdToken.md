@@ -29,23 +29,14 @@ AppleID::IdToken.decode 'eyJ..'
 
 ### When the ID Token is obtained via back-channel TLS communication
 
-In this case, you don't have to verify id_token signature nor at_hash.
-
-```ruby
-id_token.verify!(
-  client: client,
-  verify_signature: false
-)
-```
-
-Moreover, you can just skip all verification steps, since the token is fetched via back-channel channel, where the server is authenticated in TLS layer.
+In this case, you can just skip ID Token verification steps, since the token is fetched via back-channel channel, where the server is authenticated in TLS layer.
 
 However, if you do full verification, do as below.
 
 ```ruby
 id_token.verify!(
-  client: client,
-  nonce: session[:nonce],
+  client: client, # NOTE: Check `aud`
+  nonce: session[:nonce], # NOTE: Check `nonce`
   access_token: token_response.access_token, # NOTE: Check `at_hash`
   # verify_signature: true # NOTE: signature is verified as default
 )
@@ -55,6 +46,6 @@ NOTE: [JWKS caching feature](Home#caching) will reduce unnecessary JWKS fetch re
 
 ### When the ID Token is obtained via front-channel communication
 
-Don't use the ID Token obtained via front-channel.
+Don't use the ID Token on back-end.
 
-Instead, pass Authorization Code from front-end to back-end, and [Exchange Authorization Code with Access Token & ID Token](Client#exchange-authorization-code-with-access-token--id-token) in back-channel.
+Instead, pass Authorization Code from front-end to back-end, [obtain ID Token via back-channel](Client#exchange-authorization-code-with-access-token--id-token) and use it.
