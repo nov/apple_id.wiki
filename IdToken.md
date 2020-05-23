@@ -27,7 +27,7 @@ AppleID::IdToken.decode 'eyJ..'
 
 ## ID Token Verification
 
-### When obtained via back-channel TLS communication
+### When the ID Token is obtained via back-channel TLS communication
 
 In this case, you don't have to verify id_token signature nor at_hash.
 
@@ -53,6 +53,8 @@ id_token.verify!(
 
 NOTE: [JWKS caching feature](Home#caching) will reduce unnecessary JWKS fetch requests for signature verification.
 
-### Otherwise
+### When the ID Token is obtained via front-channel communication
 
-Probably you don't need this gem, or you need to get id_token via back-channel TLS communication
+Don't use the ID Token obtained via front-channel.
+
+Instead, pass Authorization Code from front-end to back-end, and [Exchange Authorization Code with Access Token & ID Token](Client#exchange-authorization-code-with-access-token--id-token) in back-channel.
