@@ -29,7 +29,7 @@ AppleID::IdToken.decode 'eyJ..'
 
 ### When obtained via back-channel TLS communication
 
-In this case, you don't have to verify id_token signature nor ac_hash.
+In this case, you don't have to verify id_token signature nor at_hash.
 
 ```ruby
 id_token.verify!(
@@ -38,7 +38,7 @@ id_token.verify!(
 )
 ```
 
-Moreover, you can just skip all verification step.
+Moreover, you can just skip all verification steps, since the token is fetched via back-channel channel, where the server is authenticated in TLS layer.
 
 However, if you do full verification, do as below.
 
@@ -46,8 +46,8 @@ However, if you do full verification, do as below.
 id_token.verify!(
   client: client,
   nonce: session[:nonce],
-  access_token: token_response.access_token, # NOTE: Check at_hash
-  # verify_signature: true # NOTE: this is the default
+  access_token: token_response.access_token, # NOTE: Check `at_hash`
+  # verify_signature: true # NOTE: signature is verified as default
 )
 ```
 
