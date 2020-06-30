@@ -23,8 +23,8 @@ access_token = client.access_token!(
 # Obtain "transfer_sub" from old "sub" (run by sending team)
 # ref.) https://developer.apple.com/documentation/sign_in_with_apple/transferring_your_apps_and_users_to_another_team
 res1 = access_token.transfer_to!(
-  sub: CONFIG[:sub],
-  target: CONFIG[:team_id]
+  sub: original_sub,
+  target: target_team_id
 )
 
 # Exchange "transfer_sub" with new "sub" (run by recipient team)
