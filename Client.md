@@ -31,7 +31,7 @@ private_key_pem = <<-PEM
 -----END PRIVATE KEY-----
 PEM
 
-client = Rack::OAuth2::Client.new(
+client = AppleID::Client.new(
   identifier:   CLIENT_ID,
   team_id:      TEAM_ID,
   key_id:       KEY_ID,
