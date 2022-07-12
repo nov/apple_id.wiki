@@ -1,6 +1,6 @@
 ## Server-to-Server Notification
 
-ref.) https://developer.apple.com/documentation/sign_in_with_apple/processing_changes_for_sign_in_with_apple_accounts
+ref.) [Processing changes for Sign in with Apple accounts - Apple Developer Documentation](https://developer.apple.com/documentation/sign_in_with_apple/processing_changes_for_sign_in_with_apple_accounts)
 
 ```ruby
 jwt_string = "eyJ..."
