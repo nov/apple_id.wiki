@@ -106,3 +106,24 @@ token_response.access_token # => String
 token_response.refresh_token # => nil
 token_response.id_token # => nil
 ```
+
+## Revoke Tokens
+
+### Revoke Access Token
+
+```ruby
+client.revoke!(access_token: '<existing-access-token>')
+```
+
+### Revoke Refresh Token
+
+```ruby
+client.revoke!(refresh_token: '<existing-refresh-token>')
+```
+
+or
+
+```ruby
+client.refresh_token = '<existing-refresh-token>'
+client.revoke!
+```
